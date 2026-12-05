@@ -31,7 +31,7 @@ const canon = full_url_for(page.path.replace(/index\.html$/, ''));
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="<%= url_for('assets/journal.css') %>">
+  <link rel="stylesheet" href="<%= url_for('assets/journal.css') %><%= home ? '?v=2' : '' %>">
   <script src="<%= url_for('assets/journal.js') %>" defer></script>
 </head>
 <body id="top">
@@ -45,7 +45,7 @@ const canon = full_url_for(page.path.replace(/index\.html$/, ''));
       <button class="theme-toggle" hidden type="button" aria-label="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
     </nav>
   </div></header>
-  <main id="content" class="wrap"><%- body %></main>
+  <main id="content"<%- home ? '' : ' class="wrap"' %>><%- body %></main>
   <footer class="site-foot"><div class="wrap foot-row">
     <span>© <%= date(site.posts.sort('date',1).first()?.date || Date.now(), 'YYYY') %>–<%= new Date().getFullYear() %> <%= config.author %></span>
     <div class="foot-links"><details class="music"><summary>随身听</summary><div class="playlist">
