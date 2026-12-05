@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn C the hard Way · 旺仔的个人博客</title>
+  <meta name="description" content="想记录以下重新学习C语言的过程 主要目的是为了通过一生一芯的预答辩,不知道能到什么地步,尽量而为之就好了">
+  <meta name="author" content="ORZ-WangZai">
+  <link rel="canonical" href="https://littlewangzai-orz.github.io/2024/12/12/Learn-C-the-hard-Way/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Learn C the hard Way · 旺仔的个人博客">
+  <meta property="og:site_name" content="旺仔的个人博客">
+  <meta property="og:description" content="想记录以下重新学习C语言的过程 主要目的是为了通过一生一芯的预答辩,不知道能到什么地步,尽量而为之就好了">
+  <meta property="og:url" content="https://littlewangzai-orz.github.io/2024/12/12/Learn-C-the-hard-Way/">
+  <meta property="og:image" content="https://littlewangzai-orz.github.io/images/wallhaven-wqery6-light.webp">
+  <meta property="article:published_time" content="2024-12-12T01:35:03.000Z">
+  
+  <link rel="icon" href="/assets/wangzai-mark.svg">
+  <script>
+    try {
+      var saved = localStorage.getItem('wangzai-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/assets/journal.css">
+  <script src="/assets/journal.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body id="top">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-head"><div class="wrap head-row">
+    <a class="brand" href="/" aria-label="旺仔的个人博客首页"><span class="brand-icon" aria-hidden="true">W</span>WangZai<span class="brand-dot">.</span></a>
+    <nav aria-label="主导航">
+      <a href="/" >首页</a>
+      <a href="/archives/" >归档</a>
+      <a href="/about/" >关于</a>
+      <button class="theme-toggle" hidden type="button" aria-label="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
+    </nav>
+  </div></header>
+  <main id="content" class="wrap">
+<article class="post-page">
+  <header class="post-head"><a class="back" href="/archives/">全部手记</a>
+    <h1 id="Learn-C-the-Hard-way"><a href="#Learn-C-the-Hard-way" class="headerlink" title="Learn C the Hard way"></a>Learn C the Hard way</h1>
+    <div class="post-meta"><img src="/images/profile.png" alt="" width="27" height="27">ORZ-WangZai<span>·</span><time datetime="2024-12-12T01:35:03.000Z">2024 年 12 月 12 日</time></div>
+  </header>
+  <div class="post-grid ">
+    <aside class="toc-panel"><details open><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#ex0-%E5%87%86%E5%A4%87"><span class="toc-text">ex0: 准备</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex1-%E5%90%AF%E7%94%A8%E7%BC%96%E8%AF%91%E5%99%A8"><span class="toc-text">ex1: 启用编译器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex2-%E7%94%A8Make%E6%9D%A5%E4%BB%A3%E6%9B%BFpython"><span class="toc-text">ex2: 用Make来代替python</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex3-%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%BE%93%E5%87%BA"><span class="toc-text">ex3: 格式化输出</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex4-Valgrind-%E4%BB%8B%E7%BB%8D"><span class="toc-text">ex4: Valgrind 介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex5-%E4%B8%80%E4%B8%AAC%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BB%93%E6%9E%84"><span class="toc-text">ex5: 一个C程序的结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex6-%E5%8F%98%E9%87%8F%E7%B1%BB%E5%9E%8B"><span class="toc-text">ex6: 变量类型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ex7-%E6%9B%B4%E5%A4%9A%E5%8F%98%E9%87%8F%E5%92%8C%E4%B8%80%E4%BA%9B%E7%AE%97%E6%9C%AF"><span class="toc-text">ex7: 更多变量和一些算术</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A08-%E5%A4%A7%E5%B0%8F%E5%92%8C%E6%95%B0%E7%BB%84"><span class="toc-text">练习8:大小和数组</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A09-%E6%95%B0%E7%BB%84%E5%92%8C%E5%AD%97%E7%AC%A6%E4%B8%B2"><span class="toc-text">练习9:数组和字符串</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A010-%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%95%B0%E7%BB%84%E5%92%8C%E5%BE%AA%E7%8E%AF"><span class="toc-text">练习10:字符串数组和循环</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A011-While%E5%BE%AA%E7%8E%AF%E5%92%8C%E5%B8%83%E5%B0%94%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="toc-text">练习11:While循环和布尔表达式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A012-If-Else-If-Else"><span class="toc-text">练习12:If,Else If,Else</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A013-Switch%E8%AF%AD%E5%8F%A5"><span class="toc-text">练习13:Switch语句</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A014-%E7%BC%96%E5%86%99%E5%B9%B6%E4%BD%BF%E7%94%A8%E5%87%BD%E6%95%B0"><span class="toc-text">练习14:编写并使用函数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A015-%E5%8F%AF%E6%80%95%E7%9A%84%E6%8C%87%E9%92%88"><span class="toc-text">练习15:可怕的指针</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A016-%E7%BB%93%E6%9E%84%E4%BD%93%E5%92%8C%E6%8C%87%E5%90%91%E4%BB%96%E4%BB%AC%E7%9A%84%E6%8C%87%E9%92%88"><span class="toc-text">练习16:结构体和指向他们的指针</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A017-%E5%A0%86%E5%92%8C%E6%A0%88%E7%9A%84%E5%86%85%E5%AD%98%E5%88%86%E9%85%8D"><span class="toc-text">练习17:堆和栈的内存分配</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A018-%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88"><span class="toc-text">练习18:函数指针</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A032-%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8"><span class="toc-text">练习32:双向链表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A033-%E9%93%BE%E8%A1%A8%E7%AE%97%E6%B3%95"><span class="toc-text">练习33:链表算法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A042-%E6%A0%88%E5%92%8C%E9%98%9F%E5%88%97"><span class="toc-text">练习42:栈和队列</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%83%E4%B9%A044-%E7%8E%AF%E5%BD%A2%E7%BC%93%E5%86%B2%E5%8C%BA"><span class="toc-text">练习44:环形缓冲区</span></a></li></ol></nav></details></aside>
+    <div class="reading-column">
+      <div class="prose"><p>想记录以下重新学习C语言的过程 主要目的是为了通过一生一芯的预答辩,不知道能到什么地步,尽量而为之就好了</p>
+<h2 id="ex0-准备"><a href="#ex0-准备" class="headerlink" title="ex0: 准备"></a>ex0: 准备</h2><h2 id="ex1-启用编译器"><a href="#ex1-启用编译器" class="headerlink" title="ex1: 启用编译器"></a>ex1: 启用编译器</h2><h2 id="ex2-用Make来代替python"><a href="#ex2-用Make来代替python" class="headerlink" title="ex2: 用Make来代替python"></a>ex2: 用Make来代替python</h2><h2 id="ex3-格式化输出"><a href="#ex3-格式化输出" class="headerlink" title="ex3: 格式化输出"></a>ex3: 格式化输出</h2><h2 id="ex4-Valgrind-介绍"><a href="#ex4-Valgrind-介绍" class="headerlink" title="ex4: Valgrind 介绍"></a>ex4: Valgrind 介绍</h2><h2 id="ex5-一个C程序的结构"><a href="#ex5-一个C程序的结构" class="headerlink" title="ex5: 一个C程序的结构"></a>ex5: 一个C程序的结构</h2><h2 id="ex6-变量类型"><a href="#ex6-变量类型" class="headerlink" title="ex6: 变量类型"></a>ex6: 变量类型</h2><h2 id="ex7-更多变量和一些算术"><a href="#ex7-更多变量和一些算术" class="headerlink" title="ex7: 更多变量和一些算术"></a>ex7: 更多变量和一些算术</h2><h2 id="练习8-大小和数组"><a href="#练习8-大小和数组" class="headerlink" title="练习8:大小和数组"></a>练习8:大小和数组</h2><h2 id="练习9-数组和字符串"><a href="#练习9-数组和字符串" class="headerlink" title="练习9:数组和字符串"></a>练习9:数组和字符串</h2><h2 id="练习10-字符串数组和循环"><a href="#练习10-字符串数组和循环" class="headerlink" title="练习10:字符串数组和循环"></a>练习10:字符串数组和循环</h2><h2 id="练习11-While循环和布尔表达式"><a href="#练习11-While循环和布尔表达式" class="headerlink" title="练习11:While循环和布尔表达式"></a>练习11:While循环和布尔表达式</h2><h2 id="练习12-If-Else-If-Else"><a href="#练习12-If-Else-If-Else" class="headerlink" title="练习12:If,Else If,Else"></a>练习12:If,Else If,Else</h2><h2 id="练习13-Switch语句"><a href="#练习13-Switch语句" class="headerlink" title="练习13:Switch语句"></a>练习13:Switch语句</h2><h2 id="练习14-编写并使用函数"><a href="#练习14-编写并使用函数" class="headerlink" title="练习14:编写并使用函数"></a>练习14:编写并使用函数</h2><h2 id="练习15-可怕的指针"><a href="#练习15-可怕的指针" class="headerlink" title="练习15:可怕的指针"></a>练习15:可怕的指针</h2><h2 id="练习16-结构体和指向他们的指针"><a href="#练习16-结构体和指向他们的指针" class="headerlink" title="练习16:结构体和指向他们的指针"></a>练习16:结构体和指向他们的指针</h2><h2 id="练习17-堆和栈的内存分配"><a href="#练习17-堆和栈的内存分配" class="headerlink" title="练习17:堆和栈的内存分配"></a>练习17:堆和栈的内存分配</h2><h2 id="练习18-函数指针"><a href="#练习18-函数指针" class="headerlink" title="练习18:函数指针"></a>练习18:函数指针</h2><h2 id="练习32-双向链表"><a href="#练习32-双向链表" class="headerlink" title="练习32:双向链表"></a>练习32:双向链表</h2><h2 id="练习33-链表算法"><a href="#练习33-链表算法" class="headerlink" title="练习33:链表算法"></a>练习33:链表算法</h2><h2 id="练习42-栈和队列"><a href="#练习42-栈和队列" class="headerlink" title="练习42:栈和队列"></a>练习42:栈和队列</h2><h2 id="练习44-环形缓冲区"><a href="#练习44-环形缓冲区" class="headerlink" title="练习44:环形缓冲区"></a>练习44:环形缓冲区</h2></div>
+      <div class="license">本文由 ORZ-WangZai 发布，采用 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可。</div>
+      <nav class="neighbors" aria-label="相邻文章"><a href="/2024/12/04/%E7%AC%AC%E4%B8%80%E5%A4%A9/"><small>较早手记</small>第一天</a></nav>
+    </div>
+  </div>
+</article>
+</main>
+  <footer class="site-foot"><div class="wrap foot-row">
+    <span>© 2024–2026 ORZ-WangZai</span>
+    <div class="foot-links"><details class="music"><summary>随身听</summary><div class="playlist">
+      <label><strong>程艾影</strong><small>赵雷</small>
+        <audio controls preload="none" src="/assets/audio/chengaiying.m4a" aria-label="赵雷，程艾影"></audio></label><label><strong>天空の城ラピュタ 〜 君をのせて</strong><small>井上あずみ</small>
+        <audio controls preload="none" src="/assets/audio/laputa.m4a" aria-label="井上あずみ，天空の城ラピュタ 〜 君をのせて"></audio></label>
+    </div></details><a target="_blank" rel="noopener" href="https://github.com/littlewangzai-orz">GitHub</a><a href="/archives/">文章归档</a></div>
+  </div></footer>
+</body></html>
