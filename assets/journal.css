@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  --header-height: 74px;
   --paper: #faf9f4;
   --surface: #f1f1e8;
   --ink: #202f29;
@@ -38,7 +39,7 @@ img { display:block; max-width:100%; height:auto }
 .site-head { border-bottom:1px solid var(--border) }
 .head-row,.foot-row,.site-head nav,.brand,.hero-links,.byline,.section-heading,.post-meta,.about-top,.about-links,.neighbors { display:flex; align-items:center }
 .head-row,.foot-row,.section-heading { justify-content:space-between }
-.head-row { min-height:74px; gap:1rem }
+.head-row { min-height:var(--header-height); gap:1rem }
 .brand { font:700 1.82rem/1 Georgia,serif; letter-spacing:-.065em; color:var(--green) }
 .brand-icon { display:grid; place-items:center; width:32px; height:32px; margin-right:.58rem; border-radius:8px; background:var(--button); color:var(--button-text); font:bold italic 1.48rem/1 Georgia,serif; letter-spacing:-.12em; padding-right:2px }
 .brand-dot,.hero-dot { color:var(--accent) }
@@ -50,20 +51,34 @@ img { display:block; max-width:100%; height:auto }
 .theme-toggle:hover { background:var(--surface) }
 .theme-toggle[hidden] { display:none }
 .theme-icon { width:15px; height:15px; border:1.5px solid var(--green); border-radius:50%; background:linear-gradient(90deg,var(--green) 50%,transparent 50%); transform:rotate(-35deg) }
-.hero { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.3fr); align-items:center; gap:clamp(28px,4vw,66px); padding:clamp(32px,4.5vw,66px) 0; border-bottom:1px solid var(--border) }
+.hero {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  min-height:calc(100vh - var(--header-height) - 1px);
+  min-height:calc(100svh - var(--header-height) - 1px);
+  padding:3rem 0; color:#fffaf1; background:#172c32; text-align:center;
+}
+.cover,.hero::before { position:absolute; inset:0; pointer-events:none }
+.cover { z-index:-2 }
+.cover img { width:100%; height:100%; object-fit:cover; object-position:50% 50% }
+.hero::before { content:""; z-index:-1; background:linear-gradient(180deg,transparent 8%,rgba(13,32,39,.13) 35%,rgba(8,23,31,.36) 60%,rgba(8,23,31,.12)) }
+.hero-copy { text-shadow:0 2px 14px rgba(8,22,30,.6) }
+.hero .byline,.hero-links { justify-content:center }
+.hero .byline,.hero .motto,.hero .text-link { color:inherit }
+.hero .ink-line { background:#ebbc85 }
+.hero .primary-link { background:#fff6e4; color:#203930; text-shadow:none }
+.hero .text-link { text-decoration-color:#fff6e4b0 }
+.hero :focus-visible { outline-color:#fff6e4 }
 .byline { gap:11px; margin:0; color:var(--muted); font:600 .78rem/1.5 var(--mono); letter-spacing:.11em }
 .ink-line { display:inline-block; width:28px; height:2px; background:var(--accent) }
 .hero h1,.page-intro h1,.about-top h1,.post-head h1 { font-family:var(--serif); color:var(--green); letter-spacing:-.055em; margin:0; overflow-wrap:anywhere }
-.hero h1 { font-size:clamp(3rem,5.25vw,5.1rem); font-weight:700; line-height:1.13; margin:.92rem 0 .9rem }
-.hero h1 em { font-style:normal }.hero-dot { margin-left:.055em }
+.hero h1 { color:inherit; font-size:clamp(2.25rem,5.25vw,5.1rem); font-weight:700; line-height:1.22; margin:.92rem 0 .9rem }
+.hero-dot { margin-left:.055em }
 .motto { margin:0; color:var(--muted); font-family:var(--serif); font-size:clamp(1rem,1.6vw,1.25rem) }
 .hero-links,.about-links { gap:1.5rem; margin-top:1.55rem }
 .primary-link { display:inline-flex; align-items:center; justify-content:center; min-height:41px; padding:.45rem 1.15rem; color:var(--button-text); background:var(--button); border-radius:5px; font-size:.9rem; font-weight:600 }
 .primary-link:hover { filter:brightness(1.12) }
 .text-link,.back { width:fit-content; color:var(--green); font-size:.89rem; font-weight:600; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.32em; text-decoration-thickness:1px }
 .text-link:hover,.back:hover,.site-foot a:hover { color:var(--accent); text-decoration-color:currentColor }
-.cover { display:block; overflow:hidden; border-radius:7px; background:var(--surface) }
-.cover img { width:100%; height:clamp(290px,25vw,360px); object-fit:cover; object-position:center 53% }
 .notes-section { padding:clamp(30px,3.3vw,48px) 0 clamp(45px,5vw,78px) }
 .section-heading { margin-bottom:1.15rem; gap:1rem }
 .section-heading h2,.archive-year,.bookmarks h2 { margin:0; font:700 clamp(1.5rem,2.2vw,2rem)/1.3 var(--serif); color:var(--ink); letter-spacing:-.04em }
@@ -124,18 +139,16 @@ img { display:block; max-width:100%; height:auto }
 .toc-panel a:hover { color:var(--accent); text-decoration:underline }
 .pager { display:flex; align-items:center; gap:.7rem; padding-top:1.5rem }.pager .current { font-weight:700;color:var(--accent) }
 @media(max-width:760px) {
-  .wrap { width:calc(100% - 2.5rem) }.head-row { min-height:62px }
-  .hero { gap:1.3rem; grid-template-columns:1fr 1.15fr; padding:2rem 0 }.hero h1 { font-size:clamp(2.45rem,6.8vw,3.55rem) }
-  .cover img { height:256px }.notes-grid { grid-template-columns:1fr }.author-card { display:none }
+  :root { --header-height:62px }
+  .wrap { width:calc(100% - 2.5rem) }
+  .notes-grid { grid-template-columns:1fr }.author-card { display:none }
   .post-grid { display:flex; flex-direction:column; gap:1.4rem }.reading-column,.toc-panel { width:100% }
   .toc-panel { position:static; border:1px solid var(--border); border-radius:5px; background:var(--surface); padding:.7rem 1rem }.toc-panel nav { max-height:40vh }
 }
 @media(max-width:520px) {
   .wrap { width:calc(100% - 2rem) }.site-head nav { gap:.9rem }.brand { font-size:1.48rem }.brand-icon { width:25px;height:25px; font-size:1.15rem; margin-right:.4rem }.theme-toggle { width:30px; height:30px }
-  .hero { grid-template-columns:1fr; gap:1.3rem; padding:1.65rem 0 1.35rem }
-  .hero h1 { font-size:clamp(2.1rem,8.9vw,2.8rem); margin:.6rem 0 }.hero h1 br { display:none }.byline { font-size:.72rem }
+  .hero h1 { font-size:clamp(2.1rem,8.9vw,2.8rem); margin:.6rem 0 }.byline { font-size:.72rem }
   .motto { font-size:.98rem }.hero-links { margin-top:1.04rem; gap:1.25rem }.primary-link { min-height:38px }
-  .cover img { height:clamp(145px,42vw,195px); object-position:50% 51% }
   .notes-section { padding:1.5rem 0 2.5rem }.section-heading { margin-bottom:.95rem }
   .entry { grid-template-columns:52px minmax(0,1fr); gap:.8rem; padding:1.1rem 0 }.entry-date b { font-size:.97rem }.entry h3 { font-size:1.36rem }.entry p { font-size:.89rem }
   .about-top { gap:1rem }.about-top img { width:74px; height:74px }.about-top h1 { font-size:2.3rem }
