@@ -1,0 +1,15 @@
+<% const parts=reading_parts(page); const hasBody=strip_html(parts.body).trim(); const outline=toc(parts.body, {list_number:false,max_depth:3}); %>
+<article class="post-page">
+  <header class="post-head"><a class="back" href="<%= url_for('archives/') %>">全部手记</a>
+    <% if (parts.heading) { %><%- parts.heading %><% } else { %><h1><%= page.title %></h1><% } %>
+    <div class="post-meta"><img src="<%= url_for(theme.portrait) %>" alt="" width="27" height="27"><%= config.author %><span>·</span><time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY 年 M 月 D 日') %></time></div>
+  </header>
+  <div class="post-grid <%= outline ? '' : 'no-outline' %>">
+    <% if (outline) { %><aside class="toc-panel"><details open><summary>文章目录</summary><nav aria-label="文章目录"><%- outline %></nav></details></aside><% } %>
+    <div class="reading-column">
+      <div class="prose"><% if (hasBody) { %><%- parts.body %><% } else { %><p class="empty-note">这篇手记目前只有标题。</p><% } %></div>
+      <div class="license">本文由 <%= config.author %> 发布，采用 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可。</div>
+      <nav class="neighbors" aria-label="相邻文章"><% if (page.prev) { %><a href="<%= url_for(page.prev.path) %>"><small>较新手记</small><%= page.prev.title %></a><% } %><% if (page.next) { %><a href="<%= url_for(page.next.path) %>"><small>较早手记</small><%= page.next.title %></a><% } %></nav>
+    </div>
+  </div>
+</article>

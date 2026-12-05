@@ -1,0 +1,56 @@
+<%
+const home = is_home();
+const archives = is_archive();
+const about = page.layout === 'about';
+const name = page.title || (archives ? [page.year && page.year+' 年', page.month && page.month+' 月', '文章归档'].filter(Boolean).join(' ') : '');
+const title = home || !name ? config.title : name + ' · ' + config.title;
+const description = (page.description || (is_post() && note_summary(page)) || config.description).slice(0, 180);
+const canon = full_url_for(page.path.replace(/index\.html$/, ''));
+%><!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  <meta name="author" content="<%= config.author %>">
+  <link rel="canonical" href="<%= canon %>">
+  <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:site_name" content="<%= config.title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:url" content="<%= canon %>">
+  <meta property="og:image" content="<%= full_url_for(theme.day_cover) %>">
+  <% if (is_post()) { %><meta property="article:published_time" content="<%= date_xml(page.date) %>"><% } %>
+  <% if (page.path === '404.html') { %><meta name="robots" content="noindex"><% } %>
+  <link rel="icon" href="<%= url_for('assets/wangzai-mark.svg') %>">
+  <script>
+    try {
+      var saved = localStorage.getItem('wangzai-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="<%= url_for('assets/journal.css') %>">
+  <script src="<%= url_for('assets/journal.js') %>" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-head"><div class="wrap head-row">
+    <a class="brand" href="<%= url_for('/') %>" aria-label="旺仔的个人博客首页"><span class="brand-icon" aria-hidden="true">W</span>WangZai<span class="brand-dot">.</span></a>
+    <nav aria-label="主导航">
+      <a href="<%= url_for('/') %>" <%- home ? 'aria-current="page"' : '' %>>首页</a>
+      <a href="<%= url_for('archives/') %>" <%- archives ? 'aria-current="page"' : '' %>>归档</a>
+      <a href="<%= url_for('about/') %>" <%- about ? 'aria-current="page"' : '' %>>关于</a>
+      <button class="theme-toggle" hidden type="button" aria-label="切换明暗主题"><span class="theme-icon" aria-hidden="true"></span></button>
+    </nav>
+  </div></header>
+  <main id="content" class="wrap"><%- body %></main>
+  <footer class="site-foot"><div class="wrap foot-row">
+    <span>© <%= date(site.posts.sort('date',1).first()?.date || Date.now(), 'YYYY') %>–<%= new Date().getFullYear() %> <%= config.author %></span>
+    <div class="foot-links"><details class="music"><summary>随身听</summary><div class="playlist">
+      <% for (const song of theme.playlist) { %><label><strong><%= song.title %></strong><small><%= song.artist %></small>
+        <audio controls preload="none" src="<%= url_for(song.file) %>" aria-label="<%= song.artist %>，<%= song.title %>"></audio></label><% } %>
+    </div></details><a href="<%= theme.github %>">GitHub</a><a href="<%= url_for('archives/') %>">文章归档</a></div>
+  </div></footer>
+</body></html>

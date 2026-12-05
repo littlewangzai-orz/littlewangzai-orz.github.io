@@ -1,0 +1,13 @@
+<%
+const period = page.year ? page.year + ' 年' + (page.month ? ' ' + page.month + ' 月' : '') : '';
+let year = null;
+%>
+<section class="inner-page">
+  <div class="page-intro"><p class="byline"><span class="ink-line"></span>ARCHIVE</p><h1>文章归档<span class="hero-dot">.</span></h1><p><%= period || '全部手记' %> · <%= site.posts.filter(p => (!page.year || date(p.date,'YYYY') === String(page.year)) && (!page.month || Number(date(p.date,'M')) === Number(page.month))).length %> 篇</p></div>
+  <div class="archive-list"><% page.posts.each(post => {
+    const postYear = date(post.date,'YYYY');
+    if (year !== postYear) { year = postYear; %><h2 class="archive-year"><a href="<%= url_for('archives/'+year+'/') %>"><%= year %></a></h2><% } %>
+    <%- partial('_partial/entry',{post}) %>
+  <% }); %></div>
+  <%- partial('_partial/pager') %>
+</section>

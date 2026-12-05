@@ -1,0 +1,8 @@
+<% const summary = note_summary(post); %>
+<article class="entry">
+  <time class="entry-date" datetime="<%= date_xml(post.date) %>"><b><%= date(post.date, 'MM.DD') %></b><span><%= date(post.date, 'YYYY') %></span></time>
+  <div class="entry-copy">
+    <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+    <% if (summary) { %><p><%= summary %></p><% } %>
+  </div>
+</article>
